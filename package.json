@@ -1,0 +1,192 @@
+{
+  "name": "pi-vscode",
+  "displayName": "Pi Coding Agent",
+  "description": "Run pi coding agent in a dedicated terminal panel with multiple sessions",
+  "version": "0.1.0",
+  "publisher": "personal",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pi.open",
+        "title": "pi: Open"
+      },
+      {
+        "command": "pi.newSession",
+        "title": "pi: New Session"
+      },
+      {
+        "command": "pi.switchSession",
+        "title": "pi: Switch Session"
+      },
+      {
+        "command": "pi.killSession",
+        "title": "pi: Kill Session"
+      },
+      {
+        "command": "pi.restoreSessions",
+        "title": "pi: Restore Sessions"
+      },
+      {
+        "command": "pi.sendSelection",
+        "title": "pi: Send Selection"
+      },
+      {
+        "command": "pi.sendExplain",
+        "title": "pi: Explain Selection"
+      },
+      {
+        "command": "pi.sendRefactor",
+        "title": "pi: Refactor Selection"
+      },
+      {
+        "command": "pi.resetTheme",
+        "title": "pi: Reset Terminal Theme"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "pi.sendSelection",
+          "when": "editorHasSelection",
+          "group": "pi@1"
+        },
+        {
+          "command": "pi.sendExplain",
+          "when": "editorHasSelection",
+          "group": "pi@2"
+        },
+        {
+          "command": "pi.sendRefactor",
+          "when": "editorHasSelection",
+          "group": "pi@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Pi",
+      "properties": {
+        "pi.provider": {
+          "type": "string",
+          "default": "zai",
+          "description": "Default provider for pi"
+        },
+        "pi.model": {
+          "type": "string",
+          "default": "glm-5.1",
+          "description": "Default model for pi"
+        },
+        "pi.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key (defaults to env vars if empty)"
+        },
+        "pi.thinking": {
+          "type": "string",
+          "enum": ["off", "minimal", "low", "medium", "high", "xhigh"],
+          "default": "medium",
+          "description": "Thinking level"
+        },
+        "pi.mode": {
+          "type": "string",
+          "enum": ["text", "json", "rpc"],
+          "default": "text",
+          "description": "Output mode"
+        },
+        "pi.systemPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Override system prompt"
+        },
+        "pi.appendSystemPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Append to system prompt"
+        },
+        "pi.extensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Extension paths to load (--extension per item)"
+        },
+        "pi.skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Skill paths to load (--skill per item)"
+        },
+        "pi.models": {
+          "type": "string",
+          "default": "",
+          "description": "Comma-separated model patterns for Ctrl+P cycling"
+        },
+        "pi.noTools": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disable all tools"
+        },
+        "pi.noBuiltinTools": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disable built-in tools only"
+        },
+        "pi.tools": {
+          "type": "string",
+          "default": "",
+          "description": "Comma-separated allowlist of tool names"
+        },
+        "pi.panelLocation": {
+          "type": "string",
+          "enum": ["right", "bottom"],
+          "default": "right",
+          "description": "Where to open the pi terminal panel"
+        },
+        "pi.theme": {
+          "type": "string",
+          "enum": ["none", "catppuccin", "dracula", "github-dark", "nord", "tokyo-night", "custom"],
+          "default": "none",
+          "description": "Terminal color theme to apply when pi sessions are active"
+        },
+        "pi.customTerminalColors": {
+          "type": "object",
+          "default": {},
+          "description": "Custom terminal ANSI color overrides (hex values)",
+          "properties": {
+            "terminal.ansiBlack": { "type": "string" },
+            "terminal.ansiRed": { "type": "string" },
+            "terminal.ansiGreen": { "type": "string" },
+            "terminal.ansiYellow": { "type": "string" },
+            "terminal.ansiBlue": { "type": "string" },
+            "terminal.ansiMagenta": { "type": "string" },
+            "terminal.ansiCyan": { "type": "string" },
+            "terminal.ansiWhite": { "type": "string" },
+            "terminal.ansiBrightBlack": { "type": "string" },
+            "terminal.ansiBrightRed": { "type": "string" },
+            "terminal.ansiBrightGreen": { "type": "string" },
+            "terminal.ansiBrightYellow": { "type": "string" },
+            "terminal.ansiBrightBlue": { "type": "string" },
+            "terminal.ansiBrightMagenta": { "type": "string" },
+            "terminal.ansiBrightCyan": { "type": "string" },
+            "terminal.ansiBrightWhite": { "type": "string" },
+            "terminal.background": { "type": "string" },
+            "terminal.foreground": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.6.0"
+  }
+}
